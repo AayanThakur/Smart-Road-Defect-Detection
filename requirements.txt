@@ -1,0 +1,12 @@
+# Core FastAPI backend dependencies
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-dotenv>=1.0.0
+
+# Defect detection layer (/detect)
+ultralytics>=8.3.0      # YOLOv8 model inference (models/best.pt)
+python-multipart>=0.0.9 # Handling uploaded photo files and form fields in FastAPI
+pillow>=10.0.0          # Image validation, EXIF GPS extraction, saving annotated images
+
+# Upcoming layer dependencies (uncomment when building those layers)
+# supabase>=2.10.0        # Supabase Postgres + Storage client

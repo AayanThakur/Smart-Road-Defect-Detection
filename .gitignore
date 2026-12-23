@@ -1,0 +1,14 @@
+# Secrets / environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated annotated images
+annotated/
+
+# Local model weights and raw archives (keep models/.gitkeep)
+models/*.pt
+best/
+model_v1.pt.zip
