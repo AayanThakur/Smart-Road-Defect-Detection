@@ -36,7 +36,9 @@ if not MODEL_PATH.is_absolute():
 ANNOTATED_DIR = BASE_DIR / "annotated"
 ANNOTATED_DIR.mkdir(exist_ok=True)
 
-CONFIDENCE_THRESHOLD = 0.25
+# TODO: Temporarily lowered from 0.25 to 0.15 for testing with model_v1.
+# Raise back to 0.25+ once a stronger retrained best.pt is placed in models/.
+CONFIDENCE_THRESHOLD = 0.15
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MB upload limit
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 ALLOWED_FORMATS = {"JPEG", "PNG", "WEBP"}
@@ -235,7 +237,7 @@ async def detect_defects(
     # Fix orientation using EXIF rotation tag, then convert to RGB for YOLO
     rgb_image = ImageOps.exif_transpose(pil_image).convert("RGB")
 
-    # Run YOLOv8 inference with confidence threshold 0.25
+    # Run YOLOv8 inference using CONFIDENCE_THRESHOLD (currently 0.15 for model_v1 testing)
     results = model.predict(source=rgb_image, conf=CONFIDENCE_THRESHOLD, verbose=False)
     result = results[0]
 
